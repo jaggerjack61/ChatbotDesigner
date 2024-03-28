@@ -24,7 +24,7 @@ export default function BulkMessages() {
         data.append('template', templateName);
         data.append('file', csvFile);
         data.append('variable',variable);
-
+        // alert("Batch has been sent")
         // Send data to the server using Axios
         axios.post('http://localhost:8000/bot/bulk/', data)
             .then(response => {
@@ -79,7 +79,7 @@ export default function BulkMessages() {
 
             </Card>
             <Card className='my-2 p-2'>
-                <h4>Total sent message 0</h4>
+                <h4>Total sent message {messageLogs.length}</h4>
                 <Table striped bordered hover>
                     <thead>
                     <tr>
