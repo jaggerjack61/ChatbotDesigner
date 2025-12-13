@@ -149,7 +149,7 @@ const TemplateOptions = () => {
                         </Form.Group>
                         {type === 'button' || type === 'list' ?
                             <Form.Group controlId="templatePage">
-                                <Form.Label>Template Page</Form.Label>
+                                <Form.Label>Attaches To</Form.Label>
                                 <Form.Control as="select" value={templatePage} onChange={(e) => setTemplatePage(e.target.value)}>
                                     <option value="">Select a template page to add to</option>
                                     {templatePages.map((item)=>(
@@ -176,9 +176,9 @@ const TemplateOptions = () => {
                 <tr>
                     <th>Type</th>
                     <th>Text</th>
-                    <th>To</th>
+                    <th>Points To</th>
                     <th>Description</th>
-                    <th>Page</th>
+                    <th>Attaches To</th>
                     <th>Actions</th>
                 </tr>
                 </thead>
@@ -189,7 +189,7 @@ const TemplateOptions = () => {
                         <td>{templateOption.text}</td>
                         <td>{templatePages.filter((option) => option.id === parseInt(templateOption.value)).map((item) => item.name)}</td>
                         <td>{templateOption.description}</td>
-                        <td>{templateOption.template_page.name}</td>
+                        <td>{(templateOption.template_page !== null)?templateOption.template_page.name:''}</td>
                         <td>
                             <Button className='m-1' variant="contained" size='small' onClick={() => handleEditTemplateOption(templateOption.id)}>Edit</Button>
                             <Button className='m-1' variant="outlined" size='small' color='error' onClick={() => handleDeleteTemplateOption(templateOption.id)}>Delete</Button>

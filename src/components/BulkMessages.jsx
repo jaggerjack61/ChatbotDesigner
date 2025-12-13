@@ -5,6 +5,7 @@ import axios from 'axios';
 
 export default function BulkMessages() {
     const [language, setLanguage] = useState('');
+    const [image, setImage] = useState(null);
     const [templateName, setTemplateName] = useState('');
     const [variable, setVariable] = useState('');
     const [csvFile, setCsvFile] = useState(null);
@@ -16,6 +17,11 @@ export default function BulkMessages() {
         setCsvFile(file);
     };
 
+    const handleImageChange = (e) => {
+        const file = e.target.files[0];
+        setImage(file);
+    };
+
     // Function to send data to the server using Axios
     const sendDataToServer = () => {
         // Prepare data to send to the server (example)
@@ -24,6 +30,7 @@ export default function BulkMessages() {
         data.append('template', templateName);
         data.append('file', csvFile);
         data.append('variable',variable);
+        data.append('image',image);
         // alert("Batch has been sent")
         // Send data to the server using Axios
         axios.post('http://localhost:8000/bot/bulk/', data)
@@ -73,6 +80,8 @@ export default function BulkMessages() {
                 <input value={templateName} className='form-control m-2' placeholder='Template Name' type='text' onChange={(e) => setTemplateName(e.target.value)} />
 
                 <input value={variable} className='form-control m-2' placeholder='Variable' type='text' onChange={(e) => setVariable(e.target.value)} />
+
+                <input className='form-control m-2' placeholder='Image' type='file' accept='image/*' onChange={handleImageChange} />
 
                 {/* Button to upload */}
                 <Button size='small' variant='outlined' className='m-2' color='success' onClick={sendDataToServer}>Upload</Button>
