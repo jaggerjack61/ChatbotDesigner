@@ -29,7 +29,7 @@ A modern React-based frontend application for designing and managing chatbot tem
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/jaggerjack61/ChatbotDesigner.git
 cd ChatbotDesigner
 ```
 
